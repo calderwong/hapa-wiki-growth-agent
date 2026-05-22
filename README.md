@@ -32,3 +32,26 @@ The cron copy lives at:
 ```text
 /Users/calderwong/.hermes/scripts/hapa_wiki_growth_local.py
 ```
+
+Each pass can also generate card media through the local Hapa LTX Node:
+
+- card image: `Assets/Hapa Wiki Growth Cards/<pass-id>/<card-slug>.png`
+- looping card video: `Assets/Hapa Wiki Growth Cards/<pass-id>/<card-slug>-loop.mp4`
+- media prompt/provenance sidecars in the same folder
+
+Each generated Hapa Card also registers into hapa-dev-proto by writing:
+
+- manifest: `/Users/calderwong/Desktop/hapa-dev-proto/data/hapa-wiki-growth-cards/<card-id>.json`
+- SQLite projection row: `/Users/calderwong/Library/Application Support/hapa-ag/persistence.db -> cards.id = <card-id>`
+
+Disable media for a cheap text-only pass:
+
+```bash
+python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --no-media
+```
+
+Disable hapa-dev-proto registration:
+
+```bash
+python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --no-register
+```

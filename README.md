@@ -55,3 +55,14 @@ Disable hapa-dev-proto registration:
 ```bash
 python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --no-register
 ```
+
+<!-- HAPA-REPO-NORMALIZATION-2026-05-22 -->
+
+## Hapa repo normalization status
+
+- Classification: source repo.
+- Purpose in ecosystem: Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki, tracking draft outputs, ledgers, media, and registry projections.
+- License target: MIT under Hapa.ai / Calder Wong (`LICENSE`).
+- Local-data policy: generated artifacts, dependencies, caches, databases, model weights, media exports, and secrets should stay out of git via `.gitignore`.
+- Verification command to prefer: `Run repo-specific scripts/tests documented in README.md where available.`.
+- README screenshots: not yet captured in this normalization pass unless an existing screenshot section above says otherwise.

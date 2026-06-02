@@ -4,10 +4,23 @@ Local-first repeatable agent for incrementally processing the Hapa Worldbuilding
 
 It is intentionally bounded: each pass selects only a small unprocessed slice, asks local MTPLX/Qwen for synthesis, validates the output shape, writes controlled draft pages, and records a historic ledger.
 
+## Standards posture
+
+This repo is an active local-first Python agent/CLI, not a Node.js/web node app. The 2026-05-26 Hapa node-app standards audit flagged “API not evident”; after inspection, that gap is resolved here as an explicit parity exception rather than by adding a fake API surface.
+
+Why no exposed API/UI today:
+
+- Core operation is a local bounded pass that reads/writes the Hapa Worldbuilding Wiki filesystem.
+- It already consumes local APIs (`MTPLX_QWEN_BASE_URL`, optional `HAPA_LTX_URL`) and optionally writes a hapa-dev-proto manifest/SQLite projection.
+- Exposing these writes through HTTP would require auth, job controls, idempotency, and local-file safety design that this repo does not currently need.
+- There is no `package.json`, app server, or browser UI in the repo.
+
+Human and AI-agent operating notes live in `AGENTS.md`. Parity details and the README/Markdown-viewer exception are tracked in `docs/FEATURE_PARITY.md`. If a UI is introduced later, it must include a Docs/README/Protocol/Help surface that renders `README.md` with provenance and sanitized Markdown behavior.
+
 Main paths:
 
-- Wiki: `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki`
-- Workspace: `/Users/calderwong/Desktop/hapa-wiki-growth-agent`
+- Wiki: `HAPA_WIKI_ROOT` or `~/Desktop/Hapa_Worldbuilding_Wiki`
+- Workspace: this repository root or `HAPA_GROWTH_AGENT_ROOT`
 - Local runner: `bin/hapa_wiki_growth_pass.py`
 - State: `state/processed.json`, `state/ledger.jsonl`
 - Wiki ledger: `Operations/Hapa Wiki Growth Ledger.md`
@@ -18,20 +31,17 @@ Main paths:
 Run local one-pass smoke:
 
 ```bash
-python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --dry-run --max-files 1 --char-budget 9000
+python3 bin/hapa_wiki_growth_pass.py --dry-run --max-files 1 --char-budget 9000
 ```
 
 Run and write one bounded pass:
 
 ```bash
-python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --max-files 2 --char-budget 14000
+python3 bin/hapa_wiki_growth_pass.py --max-files 2 --char-budget 14000
 ```
 
-The cron copy lives at:
+Optional operator cron wrappers should live outside the public repo, for example under a local automation/script directory.
 
-```text
-/Users/calderwong/.hermes/scripts/hapa_wiki_growth_local.py
-```
 
 Each pass can also generate card media through the local Hapa LTX Node:
 
@@ -41,19 +51,19 @@ Each pass can also generate card media through the local Hapa LTX Node:
 
 Each generated Hapa Card also registers into hapa-dev-proto by writing:
 
-- manifest: `/Users/calderwong/Desktop/hapa-dev-proto/data/hapa-wiki-growth-cards/<card-id>.json`
-- SQLite projection row: `/Users/calderwong/Library/Application Support/hapa-ag/persistence.db -> cards.id = <card-id>`
+- manifest: `HAPA_DEV_PROTO_ROOT/data/hapa-wiki-growth-cards/<card-id>.json`
+- SQLite projection row: `HAPA_DEV_PROTO_DB -> cards.id = <card-id>`
 
 Disable media for a cheap text-only pass:
 
 ```bash
-python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --no-media
+python3 bin/hapa_wiki_growth_pass.py --no-media
 ```
 
 Disable hapa-dev-proto registration:
 
 ```bash
-python3 /Users/calderwong/Desktop/hapa-wiki-growth-agent/bin/hapa_wiki_growth_pass.py --no-register
+python3 bin/hapa_wiki_growth_pass.py --no-register
 ```
 
 <!-- HAPA-REPO-NORMALIZATION-2026-05-22 -->
@@ -79,7 +89,7 @@ Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draf
 ### Current status
 
 - Status: **active wiki expansion agent**.
-- Local source root: `/Users/calderwong/Desktop/hapa-wiki-growth-agent`.
+- Local source root: this repository root.
 - This README is intended to be useful to both human operators and future agents: it should explain what the node is for, what it consumes, what it emits, how it connects to other Hapa nodes, and what should stay out of git.
 
 ### Inputs
@@ -99,16 +109,16 @@ Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draf
 
 ### Related Hapa nodes
 
-- [Hapa AG / Dev Proto](file:///Users/calderwong/Desktop/hapa-dev-proto) — Primary local-first app; many nodes feed it cards, assets, chat, debug, or projection data.
-- [Hapa Worldbuilding Wiki](file:///Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki) — Canonical Markdown graph for lore, nodes, names, cards, systems, and provenance.
-- [Overwatch](file:///Users/calderwong/Desktop/.Overwatch) — Operations map: inventory, source index, task inbox, protocols, and runbooks.
-- [Hapa Telemetry Node](file:///Users/calderwong/Desktop/hapa-telemetry-node) — Discovery/monitoring hub for node health, capabilities, launchers, and relationships.
-- [Hapa Keys Node](file:///Users/calderwong/Desktop/hapa-keys-node) — Local key vault used by authenticated nodes and tools.
-- [Hapa Lore Node](file:///Users/calderwong/Desktop/hapa-lore-node) — Chronicle/canon service for daily progress, lore, and searchable wisdom.
-- [Hapa Anvil Node](file:///Users/calderwong/Desktop/hapa-anvil-node) — Card standardization/evaluation/forge node for turning raw card ideas into usable artifacts.
-- [Hapa Janus World Node](file:///Users/calderwong/Desktop/hapa-janus-world-node) — World-state truth kernel and event tape for Janus/desktop simulation work.
-- [Hapa MLX Station](file:///Users/calderwong/hapa-mlx-station) — Apple Silicon media-generation station that produces visual/audio assets for cards, wiki, and production runs.
-- [Hapa Lance Node](file:///Users/calderwong/Desktop/hapa-lance-node) — Local indexing/projection layer for cards, wiki chunks, embeddings, and multimodal records.
+- Hapa AG / Dev Proto — Primary local-first app; many nodes feed it cards, assets, chat, debug, or projection data.
+- Hapa Worldbuilding Wiki — Canonical Markdown graph for lore, nodes, names, cards, systems, and provenance.
+- Overwatch — Operations map: inventory, source index, task inbox, protocols, and runbooks.
+- Hapa Telemetry Node — Discovery/monitoring hub for node health, capabilities, launchers, and relationships.
+- Hapa Keys Node — Local key vault used by authenticated nodes and tools.
+- Hapa Lore Node — Chronicle/canon service for daily progress, lore, and searchable wisdom.
+- Hapa Anvil Node — Card standardization/evaluation/forge node for turning raw card ideas into usable artifacts.
+- Hapa Janus World Node — World-state truth kernel and event tape for Janus/desktop simulation work.
+- Hapa MLX Station — Apple Silicon media-generation station that produces visual/audio assets for cards, wiki, and production runs.
+- Hapa Lance Node — Local indexing/projection layer for cards, wiki chunks, embeddings, and multimodal records.
 
 ### Operating contract
 

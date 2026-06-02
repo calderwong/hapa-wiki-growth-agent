@@ -23,17 +23,18 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-WIKI = Path(os.environ.get("HAPA_WIKI_ROOT", "/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki"))
-WORKSPACE = Path(os.environ.get("HAPA_GROWTH_AGENT_ROOT", "/Users/calderwong/Desktop/hapa-wiki-growth-agent"))
+HOME = Path.home()
+WIKI = Path(os.environ.get("HAPA_WIKI_ROOT") or HOME / "Desktop" / "Hapa_Worldbuilding_Wiki")
+WORKSPACE = Path(os.environ.get("HAPA_GROWTH_AGENT_ROOT") or Path(__file__).resolve().parents[1])
 STATE_DIR = WORKSPACE / "state"
 PROMPT_DIR = WORKSPACE / "prompts"
 LOCAL_BASE_URL = os.environ.get("MTPLX_QWEN_BASE_URL", "http://127.0.0.1:8000/v1")
 LOCAL_MODEL = os.environ.get("MTPLX_QWEN_MODEL", "mtplx-qwen36-27b-optimized-speed")
 API_KEY = os.environ.get("MTPLX_QWEN_API_KEY", "local")
 HAPA_LTX_URL = os.environ.get("HAPA_LTX_URL", "http://127.0.0.1:8753").rstrip("/")
-HAPA_LTX_NODE_ROOT = Path(os.environ.get("HAPA_LTX_NODE_ROOT", "/Users/calderwong/Documents/Codex/2026-05-19/thoroughly-review-the-hapa-worldbuilding-wiki/hapa-ltx-node"))
-HAPA_DEV_PROTO_ROOT = Path(os.environ.get("HAPA_DEV_PROTO_ROOT", "/Users/calderwong/Desktop/hapa-dev-proto"))
-HAPA_DEV_PROTO_DB = Path(os.environ.get("HAPA_DEV_PROTO_DB", "/Users/calderwong/Library/Application Support/hapa-ag/persistence.db"))
+HAPA_LTX_NODE_ROOT = Path(os.environ.get("HAPA_LTX_NODE_ROOT") or HOME / "Desktop" / "hapa-ltx-node")
+HAPA_DEV_PROTO_ROOT = Path(os.environ.get("HAPA_DEV_PROTO_ROOT") or HOME / "Desktop" / "hapa-dev-proto")
+HAPA_DEV_PROTO_DB = Path(os.environ.get("HAPA_DEV_PROTO_DB") or HOME / "Library" / "Application Support" / "hapa-ag" / "persistence.db")
 
 TARGET_ROOTS = ["Cards", "Artifacts", "MassiveHistory"]
 SKIP_PARTS = {"Agent Drafted Cards", "Auto Growth", ".obsidian", ".git"}

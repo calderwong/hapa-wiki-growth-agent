@@ -2,6 +2,9 @@ logs/
 *.pyc
 __pycache__/
 prompts/*.raw.txt
+prompts/*.prompt.md
+state/*.json
+state/*.jsonl
 
 # Added by 2026-05-22 Hapa repo normalization
 # Hapa local repo normalization
@@ -52,3 +55,22 @@ DerivedData/
 .swiftpm/
 .build/
 xcuserdata/
+# Hapa GitHub safety: local secrets, credentials, dependencies, generated sidecars
+!.env.sample
+!.env.template
+.auth_token
+.api_token
+*.pem
+*.key
+*.p8
+*.p12
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*credentials.json
+*secrets.json
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm

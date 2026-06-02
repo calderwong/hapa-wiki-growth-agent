@@ -16,7 +16,7 @@ Use `--no-media` and `--no-register` for cheap/safe checks that avoid external H
 
 - Inspect the repo and wiki paths before editing; do not assume the local services are running.
 - Treat `HAPA_WIKI_ROOT` or `~/Desktop/Hapa_Worldbuilding_Wiki` as the canonical wiki graph.
-- Keep generated runtime state out of git unless explicitly asked: `state/*.json`, `state/*.jsonl`, prompt raw outputs, generated media, local databases, secrets, and model outputs.
+- Keep generated runtime state out of git unless explicitly asked: `state/*.json`, `state/*.jsonl`, prompt archives, generated media, local databases, secrets, and model outputs.
 - Do not add a network API just to satisfy a parity checkbox. This agent writes directly to local files, appends ledgers, and may register cards into another local app database; a public API would add safety risk unless there is a concrete operator workflow and auth boundary.
 - When a real UI is later added, it must include Docs/README/Protocol/Help that renders `README.md` with provenance, sanitized Markdown, no raw HTML/script execution, and clear local-data warnings.
 

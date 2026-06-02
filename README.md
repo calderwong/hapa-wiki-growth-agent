@@ -22,7 +22,8 @@ Main paths:
 - Wiki: `HAPA_WIKI_ROOT` or `~/Desktop/Hapa_Worldbuilding_Wiki`
 - Workspace: this repository root or `HAPA_GROWTH_AGENT_ROOT`
 - Local runner: `bin/hapa_wiki_growth_pass.py`
-- State: `state/processed.json`, `state/ledger.jsonl`
+- Local state: `state/processed.json`, `state/ledger.jsonl`
+- Local prompt archive: `prompts/`
 - Wiki ledger: `Operations/Hapa Wiki Growth Ledger.md`
 - Draft articles: `Development/Auto Growth/`
 - Lore media accounts: `Lore/Media Accounts/`
@@ -123,6 +124,7 @@ Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draf
 ### Operating contract
 
 - Treat generated media, local databases, model weights, dependency folders, build outputs, app bundles, and secrets as runtime artifacts unless this README explicitly says otherwise.
+- Treat `state/` and `prompts/` as local runtime/provenance directories. They may contain local wiki paths, model outputs, and generated pass history; keep them out of public Git and represent them through vault manifests or sanitized fixtures if needed.
 - Prefer loopback/local operation first; expose network services only with explicit auth and operator intent.
 - When this node produces artifacts for another node, record enough provenance for the receiving node or wiki page to recover the source path, command, prompt, or API request.
 - Keep `README.md`, `LICENSE`, `NOTICE.md` where applicable, and repo-local screenshots current as the node evolves.

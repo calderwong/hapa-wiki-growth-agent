@@ -20,7 +20,7 @@ Suggested Hermes cron profile/model:
 - profile: default
 - provider: openai-codex
 - model: gpt-5.5
-- workdir: /Users/calderwong/Desktop/hapa-wiki-growth-agent
+- workdir: repository root or `HAPA_GROWTH_AGENT_ROOT`
 - skills: hapa-wiki-growth-pass, hapa-wiki-agent-review
 
 Prompt:
@@ -28,15 +28,15 @@ Prompt:
 You are the Hapa Wiki Growth Agent in non-local high-quality mode using GPT 5.5/Codex.
 
 Task each pass:
-1. Inspect `/Users/calderwong/Desktop/hapa-wiki-growth-agent/state/processed.json`, `/Users/calderwong/Desktop/hapa-wiki-growth-agent/state/ledger.jsonl`, and `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Operations/Hapa Wiki Growth Ledger.md` if present.
-2. Select only 1-3 unprocessed files from `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Cards`, `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Artifacts`, or `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/MassiveHistory`.
+1. Inspect `state/processed.json`, `state/ledger.jsonl`, and `$HAPA_WIKI_ROOT/Operations/Hapa Wiki Growth Ledger.md` if present.
+2. Select only 1-3 unprocessed files from `$HAPA_WIKI_ROOT/Cards`, `$HAPA_WIKI_ROOT/Artifacts`, or `$HAPA_WIKI_ROOT/MassiveHistory`.
 3. Read those files. Do not exceed a small context budget. If a file is huge, sample headings and the first useful excerpt only.
 4. Write:
    - 1-2 draft wiki articles under `Development/Auto Growth/`
    - 1 creative but grounded lore media account under `Lore/Media Accounts/`
    - 1 Hapa Card draft under `Cards/Agent Drafted Cards/`
    - append an entry to `Operations/Hapa Wiki Growth Ledger.md`
-   - update `/Users/calderwong/Desktop/hapa-wiki-growth-agent/state/processed.json` and `ledger.jsonl`
+   - update `state/processed.json` and `ledger.jsonl`
 5. Include provenance on every generated page.
 6. Report only what changed and any blockers/open questions.
 

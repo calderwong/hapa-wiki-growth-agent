@@ -617,6 +617,7 @@ def main() -> int:
     parser.add_argument("--max-files", type=int, default=int(os.environ.get("HAPA_GROWTH_MAX_FILES", "2")))
     parser.add_argument("--char-budget", type=int, default=int(os.environ.get("HAPA_GROWTH_CHAR_BUDGET", "14000")))
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--planning-only", action="store_true", help="select sources and archive the prompt without calling the local text model")
     parser.add_argument("--no-media", action="store_true", help="skip Hapa LTX card image/loop generation")
     parser.add_argument("--no-register", action="store_true", help="skip hapa-dev-proto manifest/SQLite registration")
     parser.add_argument("--timeout", type=int, default=900)
@@ -632,8 +633,32 @@ def main() -> int:
         return 0
     prompt = build_prompt(pass_id, batch)
     PROMPT_DIR.mkdir(parents=True, exist_ok=True)
-    (PROMPT_DIR / f"{pass_id}.prompt.md").write_text(prompt)
+    prompt_path = PROMPT_DIR / f"{pass_id}.prompt.md"
+    prompt_path.write_text(prompt)
     sources = [rel(p) for p, _ in batch]
+
+    if args.planning_only:
+        plan = {
+            "pass_id": pass_id,
+            "created": now_utc().isoformat(),
+            "dry_run": args.dry_run,
+            "planning_only": True,
+            "sources": sources,
+            "prompt_path": str(prompt_path),
+            "model_required_for_growth": True,
+            "model_base_url": LOCAL_BASE_URL,
+            "model": LOCAL_MODEL,
+        }
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        with (STATE_DIR / "planning.jsonl").open("a") as f:
+            f.write(json.dumps(plan, ensure_ascii=False) + "\n")
+        print(f"Hapa Wiki Growth Agent pass {pass_id} PLANNING-ONLY complete.")
+        print(f"Sources: {len(sources)}")
+        for s in sources:
+            print(f"- {s}")
+        print(f"Prompt: {prompt_path}")
+        print(f"Model-backed growth still requires {LOCAL_BASE_URL} ({LOCAL_MODEL}).")
+        return 0
 
     try:
         raw = call_local_qwen(prompt, timeout=args.timeout)

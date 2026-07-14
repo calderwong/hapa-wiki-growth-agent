@@ -74,3 +74,4 @@ id_ed25519.*
 *.sqlite-shm
 *.db-wal
 *.db-shm
+graphify-out/

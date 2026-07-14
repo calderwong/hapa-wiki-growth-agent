@@ -32,8 +32,10 @@ Main paths:
 Run local one-pass smoke:
 
 ```bash
-python3 bin/hapa_wiki_growth_pass.py --dry-run --max-files 1 --char-budget 9000
+python3 bin/hapa_wiki_growth_pass.py --dry-run --planning-only --max-files 1 --char-budget 9000 --no-media --no-register
 ```
+
+`--planning-only` selects the bounded source slice, archives the prompt, and records a planning ledger without calling the local text model. Omit it for a model-backed dry run.
 
 Run and write one bounded pass:
 

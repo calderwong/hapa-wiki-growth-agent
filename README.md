@@ -14,6 +14,28 @@ Local-first repeatable agent for incrementally processing the Hapa Worldbuilding
 
 It is intentionally bounded: each pass selects only a small unprocessed slice, asks local MTPLX/Qwen for synthesis, validates the output shape, writes controlled draft pages, and records a historic ledger.
 
+## Prerequisites and local setup
+
+Use Python 3 with the standard library; the entry script has no third-party
+Python imports and this checkout has no Node/web dependency install. Begin
+with source inspection and CLI help:
+
+```sh
+python3 bin/hapa_wiki_growth_pass.py --help
+```
+
+Before a real pass, resolve the authorized wiki through `HAPA_WIKI_ROOT` and
+the intended private state/prompt workspace through `HAPA_GROWTH_AGENT_ROOT`.
+Model-backed runs additionally need a configured local OpenAI-compatible text
+endpoint. Media and Dev Proto registration are separate integrations with
+separate output/database authority; do not infer permission from default paths.
+
+This version supports `--planning-only`. Even with `--dry-run`, planning
+archives a prompt and a planning ledger under the configured workspace. Use a
+temporary synthetic wiki/workspace for source verification; this is not a
+strictly read-only command. Without `--planning-only`, a dry run can still call
+the local text model. `--no-media` and `--no-register` do not disable that model.
+
 ## Standards posture
 
 This repo is an active local-first Python agent/CLI, not a Node.js/web node app. The 2026-05-26 Hapa node-app standards audit flagged “API not evident”; after inspection, that gap is resolved here as an explicit parity exception rather than by adding a fake API surface.
@@ -140,3 +162,7 @@ Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draf
 - Prefer loopback/local operation first; expose network services only with explicit auth and operator intent.
 - When this node produces artifacts for another node, record enough provenance for the receiving node or wiki page to recover the source path, command, prompt, or API request.
 - Keep `README.md`, `LICENSE`, `NOTICE.md` where applicable, and repo-local screenshots current as the node evolves.
+
+## Documentation
+
+Use the [documentation index](docs/INDEX.md) for setup, parity and write boundaries.

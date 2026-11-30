@@ -10,5 +10,8 @@ to its intended prompt and state workspace before a pass.
 The public runner supports `--dry-run`, `--no-media` and `--no-register`.
 A dry run still writes a prompt archive and can call the configured text
 model. The media and registration switches govern those integrations only.
-This version has no `--planning-only` option. Use `--help` for verification
-that should stop before wiki reads, state writes or model calls.
+Use `--planning-only` to select sources and archive a prompt and planning
+receipt. It exits before model calls, draft publication, media generation, or
+registration. Prompt archives include source excerpts and belong in the
+configured workspace. Use `--help` to inspect the CLI before any local reads
+or writes.

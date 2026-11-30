@@ -31,6 +31,10 @@ Main paths:
 
 Run local one-pass smoke:
 
+For discovery without a pass, run `python3 bin/hapa_wiki_growth_pass.py --help`.
+The dry-run command below can call the local text model and writes prompt
+state. See the [CLI contract](docs/INTERFACES.md) before running it.
+
 ```bash
 python3 bin/hapa_wiki_growth_pass.py --dry-run --max-files 1 --char-budget 9000
 ```
@@ -152,3 +156,5 @@ Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draf
 
 [Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
 <!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+See the [source documentation index](docs/INDEX.md) for interfaces and write effects.

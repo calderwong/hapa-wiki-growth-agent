@@ -40,3 +40,13 @@ The Hapa node-app standard requires active UI apps to expose Docs/README/Protoco
 Compliance status: exception / verified CLI-only.
 
 This repo should remain an agent/CLI unless an operator asks for a service surface with concrete auth, job control, and local-file safety requirements. The standards gap is healed by documenting the exception truthfully in `README.md`, `AGENTS.md`, this file, and the 2026-05-26 Operations audit.
+
+## Focused checks
+
+Read the [project guide](../README.md) and [agent instructions](../AGENTS.md) before checking this source edition. The steps below are for verification. They do not establish a live deployment or release approval.
+
+
+| Capability | UI | API | CLI | Data source | Authorization | Verification | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Preview a bounded selection | Deliberately absent | Deliberately absent | `python3 bin/hapa_wiki_growth_pass.py --dry-run --max-files 1 --char-budget 9000 --no-media --no-register` | Permitted wiki fixture | Use an isolated workspace with no private imports | Check the selected file and character limit. Confirm no media job or app registration was requested. | CLI only. Keep generated drafts and prompt records local. |
+| Discover pass options | No application UI | No service API | `python3 bin/hapa_wiki_growth_pass.py --help` | Argument parser | Local read access | Confirm the media, selection and registration switches before any pass | Help only |

@@ -63,6 +63,10 @@ Main paths:
 
 Run local one-pass smoke:
 
+For discovery without a pass, run `python3 bin/hapa_wiki_growth_pass.py --help`.
+The dry-run command below can call the local text model and writes prompt
+state. See the [CLI contract](docs/INTERFACES.md) before running it.
+
 ```bash
 python3 bin/hapa_wiki_growth_pass.py --dry-run --planning-only --max-files 1 --char-budget 9000 --no-media --no-register
 ```
@@ -117,6 +121,20 @@ python3 bin/hapa_wiki_growth_pass.py --no-register
 
 ## Hapa ecosystem context
 
+<p>
+  <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
+</p>
+
+### Shared ecosystem pattern
+
+Hapa is built as a constellation of modular nodes. Each node owns a focused capability, but participates in a shared protocol for provenance, handoff, cards, memory, and operations.
+
+Every node is designed for both human operators and AI agents. The target contract is three surfaces: a UI for direct human review/control, an API for node-to-node and agent calls, and a CLI for scripted runs, audits, and handoffs. Individual repos may be at different maturity levels, but the public contract is that humans and agents can inspect, operate, and verify the node.
+
+Hapa nodes power AI agents and avatar-agents that build new nodes and enhance existing ones. As work moves through the ecosystem, it is mined for utility, wisdom, and repeatable logic, then distilled into Hapa Cards: portable packets of skills, context, memories, and operational patterns.
+
+Humans and AIs use Hapa Cards to discuss, ideate, prototype, and deploy increasingly complex workflows through a playable, card-collecting mechanic. Collaboration history, skills, work artifacts, and canonical decisions are stored in [hapa-second-brain](https://github.com/calderwong/hapa-second-brain), enriched into [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) entries, and converted back into cards. Avatar-agents can also be combined or specialized into purpose-built identities with their own storage, lore, canon, card decks, skills, and protocols.
+
 ### Purpose
 
 Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draft ledgers, generated pages, media hooks, and registry projections.
@@ -166,3 +184,15 @@ Bounded local-agent workflow for expanding the Hapa Worldbuilding Wiki with draf
 ## Documentation
 
 Use the [documentation index](docs/INDEX.md) for setup, parity and write boundaries.
+
+<!-- HAPA_NODE_ATLAS_DEMO:START -->
+## See It In Action
+
+<a href="https://calderwong.github.io/hapa-node-atlas/">
+  <img src="https://calderwong.github.io/hapa-node-atlas/assets/atalas-hero-loop-poster.jpg" alt="Hapa Node Atlas live demo" width="360">
+</a>
+
+[Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
+<!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+See the [source documentation index](docs/INDEX.md) for interfaces and write effects.
